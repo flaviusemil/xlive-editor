@@ -1,0 +1,17 @@
+[package]
+name = "xlive-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Parse, validate, and process Behringer X-Live / W-Live SD multitrack recordings"
+
+[features]
+# Realtime audio playback engine (pulls in cpal + rtrb). Off by default so the
+# format/decode core stays dependency-light and portable.
+audio = ["dep:cpal", "dep:rtrb"]
+
+[dependencies]
+thiserror.workspace = true
+cpal = { workspace = true, optional = true }
+rtrb = { workspace = true, optional = true }

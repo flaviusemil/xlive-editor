@@ -1,0 +1,16 @@
+[package]
+name = "xlive-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Headless CLI for inspecting and exporting X-Live / W-Live sessions"
+
+[[bin]]
+name = "xlive"
+path = "src/main.rs"
+
+[dependencies]
+xlive-core = { workspace = true, features = ["audio"] }
+clap.workspace = true
+anyhow.workspace = true
